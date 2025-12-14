@@ -425,3 +425,33 @@ button:active {
         font-size: 1.1rem;
     }
 }
+/* Fix overflow issue */
+#main {
+    font-size: unset;              /* remove 5rem global font */
+    padding: 50px;
+}
+
+/* Weather layout */
+.weather-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Icon size control */
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Temperature text */
+.temp {
+    font-size: 3rem;
+    font-weight: 800;
+    white-space: nowrap;          /* prevent breaking outside */
+    text-align: center;
+}

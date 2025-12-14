@@ -1,39 +1,31 @@
-/**
- * 
- * 
- */
-
-let div = document.createElement("div")
-function getData() {
-
-    let input = document.getElementById("input")
+let div=document.createElement("div")
+ function getData(){
+    let input=document.getElementById("input");
     showWeather(input.value)
-
 }
+async function showWeather(city){
+    const URL = 'https://open-weather13.p.rapidapi.com/city?city=Delhi&lang=EN';
+const options = {
+	method: 'GET',
+	headers: {
+		'x-rapidapi-key': '5766848dd1msheb43a1e2d093241p1e0d3cjsn7b3000e0c3a5',
+		'x-rapidapi-host': 'open-weather13.p.rapidapi.com'
+	}
+};
 
-async function showWeather(city) {
-    const url = `https://open-weather13.p.rapidapi.com/city?city=${city}&lang=EN`;
-    const options = {
-        method: 'GET',
-        headers: {
-            'x-rapidapi-key': 'f048fecd5cmshe1ca82f53813ad7p11cb7fjsna7110c5a30f0',
-            'x-rapidapi-host': 'open-weather13.p.rapidapi.com'
-        }
-    };
-
-    try {
-        const response = await fetch(url, options);
-        if (!response.ok) {
-            throw new Error("Something Happend");
-        }
-        const result = await response.json();
-        getWeather(result)
-    } catch (error) {
-        console.log(error);
+try {
+	const response = await fetch(URL, options);
+    if(!response.ok){
+        throw new Error("somthing happened");
+        
     }
+	const result = await response.json();
+	getWeather(result)
+} catch (error) {
+	console.log(error);
 }
-
-function getWeather(data) {
-    let div = document.getElementById("main")
-    div.innerHTML = data.main.temp
+}
+function getWeather(data){
+    let div=document.getElementById("main")
+    div.innerHTML=data.main.temp
 }
